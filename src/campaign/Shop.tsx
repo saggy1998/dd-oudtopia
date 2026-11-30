@@ -23,6 +23,7 @@ export default function Shop({ open, onClosed, copy, copied }: {
       if (!matchMedia(MOTION).matches) return
       tl.current = gsap.timeline({ defaults: { ease: 'expo.out' } })
         .fromTo('.shop-panel', { xPercent: 100 }, { xPercent: 0, duration: 0.9, ease: 'expo.inOut' })
+        .from('.shop-photo img', { scale: 1.25, duration: 1.5 }, 0.2)
         .from('.shop .rv', { y: 18, opacity: 0, stagger: 0.05, duration: 0.8 }, 0.45)
     }, d)
     return () => ctx.revert()
@@ -47,6 +48,10 @@ export default function Shop({ open, onClosed, copy, copied }: {
       {open && (
         <div className="shop-panel">
           <button className="sheet-close" onClick={close} autoFocus>Close <X size={14} /></button>
+          <figure className="shop-photo">
+            <img src="/campaign/duo-satin.webp" width={1125} height={1398} alt="Purple Drip and Arabian Tonka side by side on gold satin" />
+          </figure>
+          <div className="shop-body">
           <p className="eyebrow rv">Buy now</p>
           <h2 className="shop-title rv" id="shop-title">Buy it <em>together.</em></h2>
           <p className="shop-pair rv">
@@ -76,6 +81,7 @@ export default function Shop({ open, onClosed, copy, copied }: {
             <a className="link-gold" href={INSTAGRAM} target="_blank" rel="noreferrer">Instagram @oudtopia1</a>
             <a className="link-gold" href={TIKTOK} target="_blank" rel="noreferrer">TikTok @oudtopia</a>
           </p>
+          </div>
         </div>
       )}
     </dialog>
